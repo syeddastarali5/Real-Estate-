@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Owner Admin Panel</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
+    body { background: #111317; color: #e5e7eb; padding: 18px; display: flex; justify-content: center; }
+    .panel { width: 100%; max-width: 780px; background: #181b20; border: 1px solid #262b34; border-radius: 10px; padding: 20px; }
+    h1, h2 { font-size: 18px; font-weight: 600; margin-bottom: 14px; color: #fff; }
+    .row-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; gap: 10px; }
+    label { display: block; font-size: 12px; color: #9ca3af; margin-bottom: 4px; }
+    input, textarea { width: 100%; padding: 11px 12px; margin-bottom: 10px; border-radius: 6px; border: 1px solid #2d333f; background: #111317; color: #fff; font-size: 14px; }
+    textarea { min-height: 75px; resize: vertical; }
+    button { padding: 10px 14px; border: none; border-radius: 6px; background: #2563eb; color: #fff; font-weight: 500; cursor: pointer; font-size: 14px; }
+    button:hover { opacity: 0.92; }
+    .btn-secondary { background: #2b303b; }
+    .btn-edit { background: #d97706; padding: 6px 10px; font-size: 13px; }
+    .btn-del { background: #dc2626; padding: 6px 10px; font-size: 13px; }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .card { background: #12151a; border: 1px solid #242933; border-radius: 8px; padding: 12px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .thumb { width: 52px; height: 52px; object-fit: cover; border-radius: 6px; background: #1c2028; flex-shrink: 0; }
+    .item-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .meta { font-size: 13px; color: #9ca3af; margin-top: 3px; word-break: break-word; }
+    .err { color: #f87171; font-size: 13px; margin-bottom: 10px; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="panel">
+    <!-- OWNER LOGIN -->
+    <div id="login-box">
+      <h1>Owner Login</h1>
+      <p id="login-err" class="err"></p>
+      <label for="email">Owner Email</label>
+      <input type="email" id="email" placeholder="syeddastarali5@gmail.com" autocomplete="username" />
+      <label for="password">Owner Password</label>
+      <input type="password" id="password" placeholder="Apna Password" autocomplete="current-password" />
+      <button id="login-btn" style="width:100%;">Login to Admin Panel</button>
+    </div>
+
+    <!-- OWNER DASHBOARD -->
+    <div id="dash-box" class="hidden">
+      <div class="row-top">
+        <h2>Owner Control Panel</h2>
+        <button id="logout-btn" class="btn-secondary">Logout</button>
+      </div>
+
+      <input type="hidden" id="edit-id" />
+
+      <label for="title">Title / Name</label>
+      <input type="text" id="title" placeholder="e.g. Core i5 Desktop / Item Name" />
+
+      <label for="price">Price</label>
+      <input type="text" id="price" placeholder="e.g. Rs. 28,000" />
+
+      <label for="image_url">Image Path (Images Folder) or URL</label>
+      <input type="text" id="image_url" placeholder="e.g. images/pc1.jpg ya https://..." />
+
+      <label for="description">Details / Description</label>
+      <textarea id="description" placeholder="Mukhtasar detail ya specs likhein"></textarea>
+
+      <div class="actions" style="margin-bottom: 22px;">
+        <button id="save-btn">Save Item</button>
+        <button id="cancel-btn" class="btn-secondary hidden">Cancel Edit</button>
+      </div>
+
+      <h2>Saved Items in Database</h2>
+      <div id="list-box"></div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm';
+
+    // Yahan apna Project URL aur Publishable Key paste karein
+    const SUPABASE_URL = 'APNA-PROJECT-URL-YAHAN';
+    const SUPABASE_PUBLISHABLE_KEY = 'APNI-PUBLISHABLE-KEY-YAHAN';
+    const TABLE = 'products';
+
+    const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+    const loginBox = document.getElementById('login-box');
+    const dashBox = document.getElementById('dash-box');
+    const loginErr = document.getElementById('login-err');
+
+    const editIdEl = document.getElementById('edit-id');
+    const titleEl = document.getElementById('title');
+    const priceEl = document.getElementById('price');
+    const imageEl = document.getElementById('image_url');
+    const descEl = document.getElementById('description');
+    const saveBtn = document.getElementById('save-btn');
+    const cancelBtn = document.getElementById('cancel-btn');
+    const listBox = document.getElementById('list-box');
+
+    function resetForm() {
+      editIdEl.value = '';
+      titleEl.value = '';
+      priceEl.value = '';
+      imageEl.value = '';
+      descEl.value = '';
+      saveBtn.textContent = 'Save Item';
+      cancelBtn.classList.add('hidden');
+    }
+
+    async function refreshUI() {
+      const { data: { session } } = await supabase.auth.getSession();
+      if (session) {
+        loginBox.classList.add('hidden');
+        dashBox.classList.remove('hidden');
+        loadItems();
+      } else {
+        loginBox.classList.remove('hidden');
+        dashBox.classList.add('hidden');
+      }
+    }
+
+    document.getElementById('login-btn').addEventListener('click', async () => {
+      loginErr.textContent = '';
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+      const { error } = await supabase.auth.signInWithPassword({ email, password });
+      if (error) loginErr.textContent = error.message;
+      else refreshUI();
+    });
+
+    document.getElementById('logout-btn').addEventListener('click', async () => {
+      await supabase.auth.signOut();
+      resetForm();
+      refreshUI();
+    });
+
+    cancelBtn.addEventListener('click', resetForm);
+
+    saveBtn.addEventListener('click', async () => {
+      const id = editIdEl.value;
+      const payload = {
+        title: titleEl.value.trim(),
+        price: priceEl.value.trim(),
+        image_url: imageEl.value.trim(),
+        description: descEl.value.trim()
+      };
+
+      if (!payload.title) {
+        alert('Title likhna zaroori hai.');
+        return;
+      }
+
+      const res = id
+        ? await supabase.from(TABLE).update(payload).eq('id', id)
+        : await supabase.from(TABLE).insert([payload]);
+
+      if (res.error) {
+        alert('Error: ' + res.error.message);
+      } else {
+        resetForm();
+        loadItems();
+      }
+    });
+
+    async function loadItems() {
+      const { data, error } = await supabase
+        .from(TABLE)
+        .select('*')
+        .order('id', { ascending: false });
+
+      if (error) {
+        listBox.innerHTML = `<p class="err">${error.message}</p>`;
+        return;
+      }
+
+      if (!data.length) {
+        listBox.innerHTML = '<p class="meta">Abhi koi item save nahi hua.</p>';
+        return;
+      }
+
+      listBox.innerHTML = data.map(item => `
+        <div class="card">
+          <div class="item-left">
+            ${item.image_url ? `<img class="thumb" src="${item.image_url}" alt="${item.title || ''}" />` : ''}
+            <div>
+              <strong>${item.title}</strong>
+              <div class="meta">${item.price || ''} ${item.image_url ? '• ' + item.image_url : ''}</div>
+              ${item.description ? `<div class="meta">${item.description}</div>` : ''}
+            </div>
+          </div>
+          <div class="actions">
+            <button class="btn-edit" data-edit="${item.id}">Edit</button>
+            <button class="btn-del" data-del="${item.id}">Delete</button>
+          </div>
+        </div>
+      `).join('');
+
+      listBox.querySelectorAll('[data-edit]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = data.find(x => String(x.id) === btn.dataset.edit);
+          if (!item) return;
+          editIdEl.value = item.id;
+          titleEl.value = item.title || '';
+          priceEl.value = item.price || '';
+          imageEl.value = item.image_url || '';
+          descEl.value = item.description || '';
+          saveBtn.textContent = 'Update Item';
+          cancelBtn.classList.remove('hidden');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+
+      listBox.querySelectorAll('[data-del]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          if (!confirm('Kya aap yeh item delete karna chahte hain?')) return;
+          const { error } = await supabase.from(TABLE).delete().eq('id', btn.dataset.del);
+          if (error) alert('Error: ' + error.message);
+          else loadItems();
+        });
+      });
+    }
+
+    refreshUI();
+  </script>
+</body>
+</html>
