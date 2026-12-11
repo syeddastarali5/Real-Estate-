@@ -354,13 +354,19 @@ function safeImg(u){
   if(u.split("/").includes(".."))return"";
   return u.replace(/ /g,"%20");
 }
-function fromRow(r,i,pre){
+
+   
+/*function fromRow(r,i,pre){
   const pp=parsePrice(r.price),arr=v=>Array.isArray(v)?v.map(str).filter(Boolean):[];
   return{
     id:pre+str(r.id!=null?r.id:i+1),
     title:str(r.title)||"Untitled",
     label:pp.label,price:pp.num,
+
+*/
     /* optional extra columns: picked up automatically if you add them to the table later */
+
+/*
     loc:str(r.loc),type:str(r.type),purpose:str(r.purpose),status:str(r.status),
     beds:numOrNull(r.beds),baths:numOrNull(r.baths),area:numOrNull(r.area),
     featured:numOrNull(r.featured)??i+1,
@@ -368,6 +374,26 @@ function fromRow(r,i,pre){
     hl:arr(r.hl),nb:str(r.nb),desc:str(r.description)
   };
 }
+*/
+
+function fromRow(r,i,pre){
+  const pp=parsePrice(r.price),arr=v=>Array.isArray(v)?v.map(str).filter(Boolean):[];
+  const list=str(r.image_url)?str(r.image_url).split(",").map(safeImg).filter(Boolean):[];
+  const main=safeImg(r.img)||list[0]||"";
+  const gal=[...arr(r.gal).map(safeImg).filter(Boolean),...list.slice(main&&list[0]===main?1:0)];
+  return{
+    id:pre+str(r.id!=null?r.id:i+1),
+    title:str(r.title)||"Untitled",
+    label:pp.label,price:pp.num,
+    loc:str(r.loc),type:str(r.type),purpose:str(r.purpose),status:str(r.status),
+    beds:numOrNull(r.beds),baths:numOrNull(r.baths),area:numOrNull(r.area),
+    featured:numOrNull(r.featured)??i+1,
+    img:main,gal:gal,
+    hl:arr(r.hl),nb:str(r.nb),desc:str(r.description)
+  };
+}
+       
+
 const SAMPLES=C.properties.map((r,i)=>fromRow(r,i,""));
 let P=SAMPLES;
 const price=p=>p.label||(p.price==null?"Price on request":p.purpose==="Rental"?money(p.price)+" /mo":money(p.price));
