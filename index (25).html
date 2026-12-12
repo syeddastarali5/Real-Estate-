@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vespera Estates | Luxury Residences & Developments</title>
+<meta name="description" content="Vespera Estates: curated villas, penthouses, townhouses and plots, with private advisory and investment tools.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#110d0a;--bg2:#19130f;--bg3:#221914;--cream:#ead8be;--gold:#c9a679;--text:#f6f0e6;--mute:#a99b8c;--line:rgba(234,216,190,.14);
+--serif:'Cormorant Garamond','Playfair Display',Georgia,serif;--sans:'Plus Jakarta Sans',system-ui,sans-serif;--bgrgb:17,13,10;--ongold:#110d0a;--err:#e8917a;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{background:var(--bg);color:var(--text);font:400 16px/1.65 var(--sans);overflow-x:hidden;padding-bottom:env(safe-area-inset-bottom,0)}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(20px,4vw,48px)}
+section{padding:clamp(64px,10vw,128px) 0}
+h1,h2,h3,.serif{font-family:var(--serif);font-weight:500;letter-spacing:-.01em;line-height:1.08}
+h2{font-size:clamp(34px,5vw,58px)}
+.lead{color:var(--mute);max-width:56ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 24px;border:1px solid var(--gold);background:linear-gradient(135deg,var(--gold) 55%,var(--cream) 150%);color:var(--ongold);font-weight:600;font-size:14px;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.btn:hover{background:var(--cream);border-color:var(--cream)}
+.btn.ghost{background:transparent;color:var(--cream);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--gold);color:var(--gold)}
+/* nav */
+header{position:fixed;inset:0 0 auto;z-index:50;padding-top:env(safe-area-inset-top,0);background:rgba(var(--bgrgb),.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{font-family:var(--serif);font-size:26px;letter-spacing:.02em}
+.links{display:flex;gap:32px;font-size:14px;color:var(--cream)}
+.links a:hover{color:var(--gold)}
+.nr{display:flex;gap:12px;align-items:center}
+.cnt{position:relative;background:none;border:1px solid var(--line);padding:11px 16px;cursor:pointer;font-size:14px;transition:border-color .25s}
+.cnt:hover{border-color:var(--gold)}
+.burger{display:none;background:none;border:1px solid var(--line);width:44px;height:44px;cursor:pointer}
+@media(max-width:960px){.links,.nr .btn{display:none}.burger{display:block}}
+@media(max-width:480px){.tl{display:none}.cnt{padding:10px 12px}.nr{gap:8px}.logo{font-size:22px}}
+.cnt[hidden]{display:none}
+.pop{position:absolute;top:calc(100% + 6px);right:max(16px,env(safe-area-inset-right,0px));width:min(320px,calc(100vw - 32px));max-height:70svh;overflow-y:auto;background:var(--bg2);border:1px solid var(--line);padding:8px;display:none}
+.pop.on{display:block}
+.pop button{display:flex;align-items:center;gap:12px;width:100%;padding:10px;background:none;border:1px solid transparent;cursor:pointer;text-align:left;font-size:14px}
+.pop button:hover{border-color:var(--line)}
+.pop button[aria-pressed=true]{border-color:var(--gold)}
+.sw{display:flex;flex:none;width:48px;height:24px;border:1px solid var(--line)}
+
+/* overlay + panels */
+.ov{position:fixed;inset:0;background:rgba(10,7,5,.7);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s;z-index:80}
+.ov.on{opacity:1;visibility:visible}
+.panel{position:fixed;top:0;bottom:0;width:min(420px,100%);background:linear-gradient(180deg,var(--bg2),var(--bg) 160%);border-left:1px solid var(--line);z-index:90;padding:calc(24px + env(safe-area-inset-top,0)) 24px 24px;overflow-y:auto;transition:transform .35s ease;display:flex;flex-direction:column;gap:16px}
+.panel.r{right:0;transform:translateX(100%)}
+.panel.on{transform:none}
+.panel.l a{font-family:var(--serif);font-size:30px;padding:10px 0;border-bottom:1px solid var(--line)}
+.x{align-self:flex-end;background:none;border:1px solid var(--line);width:40px;height:40px;cursor:pointer;font-size:20px;line-height:1}
+/* hero */
+.hero{min-height:100svh;display:flex;align-items:flex-end;padding:140px 0 56px;position:relative;isolation:isolate;background:linear-gradient(135deg,#2a1f17,#110d0a);--cream:#ead8be;--mute:#cdbfae;--text:#f6f0e6;--line:rgba(234,216,190,.3);color:var(--text)}
+.hero>img,.fb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,7,5,.6),rgba(10,7,5,.4) 45%,rgba(10,7,5,.85))}
+.hero h1{font-size:clamp(44px,8vw,104px);max-width:14ch;margin-bottom:24px}
+.hero .lead{color:var(--cream);margin-bottom:32px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:56px}
+.stats{display:flex;gap:clamp(24px,5vw,64px);flex-wrap:wrap;border-top:1px solid var(--line);padding-top:24px}
+.stats b{display:block;font-family:var(--serif);font-size:38px;font-weight:500;color:var(--cream)}
+.stats span{font-size:13px;color:var(--mute)}
+/* filters */
+.filters{display:grid;grid-template-columns:repeat(4,1fr) auto;gap:12px;margin:40px 0 20px;padding:20px;background:linear-gradient(160deg,var(--bg2) 40%,var(--bg3) 190%);border:1px solid var(--line)}
+.f label{display:block;font-size:12px;color:var(--mute);margin-bottom:6px}
+select,input,textarea{width:100%;background:var(--bg);border:1px solid var(--line);padding:12px;border-radius:0;transition:border-color .2s}
+select:focus,input:focus,textarea:focus{border-color:var(--gold);outline:none}
+select:disabled{opacity:.5;cursor:not-allowed}
+/* data-driven (Supabase) items: long text and multi-line descriptions */
+.cb,.dbody{overflow-wrap:anywhere}
+.txt{white-space:pre-line}
+.fbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:28px;color:var(--mute);font-size:14px}
+.fbar select{width:auto}
+.linkbtn{background:none;border:0;color:var(--gold);cursor:pointer;text-decoration:underline;text-underline-offset:4px;padding:12px 4px}
+@media(max-width:960px){.filters{grid-template-columns:1fr 1fr}.filters .linkbtn{grid-column:1/-1;text-align:left}}
+@media(max-width:480px){.filters{grid-template-columns:1fr}}
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:28px}
+.card{position:relative;background:linear-gradient(160deg,var(--bg2) 40%,var(--bg3) 190%);border:1px solid var(--line);display:flex;flex-direction:column;transition:border-color .3s}
+.card-open{display:flex;flex-direction:column;flex:1;width:100%;padding:0;border:0;background:none;text-align:left;cursor:pointer;color:inherit}
+.card-open .ph,.card-open .price,.card-open .loc{display:block}
+.card:hover{border-color:var(--gold)}
+.ph{position:relative;aspect-ratio:4/3;overflow:hidden;background:linear-gradient(135deg,var(--bg3),var(--bg2))}
+.ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+.card:hover .ph img{transform:scale(1.04)}
+.tag{position:absolute;top:14px;left:14px;background:rgba(var(--bgrgb),.85);border:1px solid var(--line);padding:4px 12px;font-size:12px;color:var(--cream)}
+.save{position:absolute;top:10px;right:10px;width:40px;height:40px;background:rgba(var(--bgrgb),.85);border:1px solid var(--line);cursor:pointer;color:var(--cream);font-size:18px;transition:color .2s,border-color .2s}
+.save[aria-pressed=true]{color:var(--gold);border-color:var(--gold)}
+.cb{padding:22px;display:flex;flex-direction:column;gap:6px;flex:1}
+.price{font-family:var(--serif);font-size:30px;color:var(--cream)}
+.ttl{display:block;font-family:var(--serif);font-size:24px;font-weight:500;line-height:1.1}
+.loc{color:var(--mute);font-size:14px}
+.specs{display:flex;gap:16px;flex-wrap:wrap;margin-top:auto;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+.empty{grid-column:1/-1;text-align:center;padding:64px 0;color:var(--mute)}
+/* modal */
+.modal{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:16px;visibility:hidden;opacity:0;transition:opacity .3s,visibility .3s}
+.modal.on{visibility:visible;opacity:1}
+.dos{background:linear-gradient(160deg,var(--bg2) 50%,var(--bg3) 200%);border:1px solid var(--line);width:min(1000px,100%);max-height:92svh;overflow-y:auto;display:grid;grid-template-columns:1.1fr 1fr;transform:translateY(16px);transition:transform .35s}
+.modal.on .dos{transform:none}
+.dos .gal{background:var(--bg3)}
+.gal .main{aspect-ratio:4/3;width:100%;object-fit:cover}
+.thumbs{display:flex;gap:8px;padding:8px}
+.thumbs button{flex:1;padding:0;border:1px solid var(--line);background:var(--bg3);cursor:pointer;opacity:.6;aspect-ratio:3/2;overflow:hidden}
+.thumbs button[aria-current=true]{opacity:1;border-color:var(--gold)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.dbody{padding:28px;display:flex;flex-direction:column;gap:14px}
+.dbody h2{font-size:38px}
+.dl{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line)}
+.dl div{background:var(--bg2);padding:12px;font-size:13px;color:var(--mute)}
+.dl b{display:block;color:var(--text);font-weight:500;font-size:15px}
+.dbody ul{padding-left:18px;color:var(--mute);font-size:14px}
+.dbody h4{font-family:var(--serif);font-size:20px;font-weight:500;color:var(--cream)}
+@media(max-width:800px){.dos{grid-template-columns:1fr}}
+/* invest */
+.inv{background:linear-gradient(180deg,var(--bg2),var(--bg) 150%);border-block:1px solid var(--line)}
+.ig{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,80px);align-items:start}
+.met{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:36px}
+.met div{background:var(--bg2);padding:24px}
+.met b{font-family:var(--serif);font-size:42px;font-weight:500;color:var(--cream);display:block;line-height:1.1}
+.met span{font-size:13px;color:var(--mute)}
+.calc{background:linear-gradient(180deg,var(--bg),var(--bg2) 170%);border:1px solid var(--line);padding:28px;display:grid;gap:20px}
+.calc output{float:right;color:var(--cream)}
+input[type=range]{padding:0;border:0;accent-color:var(--gold);background:none}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line)}
+.res div{background:var(--bg2);padding:16px;font-size:13px;color:var(--mute)}
+.res b{display:block;font-family:var(--serif);font-size:28px;font-weight:500;color:var(--cream)}
+.note{font-size:12px;color:var(--mute)}
+@media(max-width:860px){.ig{grid-template-columns:1fr}}
+/* testimonials */
+.quote{font-family:var(--serif);font-size:clamp(26px,3.6vw,44px);line-height:1.25;max-width:26ch;margin:32px 0 24px;min-height:5.2em}
+.tc{display:flex;gap:12px;align-items:center;margin-top:24px}
+.tc .btn{padding:10px 16px}
+/* form */
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.fg .full{grid-column:1/-1}
+.err{color:var(--err);font-size:12px;min-height:18px;display:block}
+.ok{border:1px solid var(--gold);padding:24px;display:none;gap:14px;flex-direction:column;align-items:flex-start}
+.ok.on{display:flex}
+@media(max-width:600px){.fg{grid-template-columns:1fr}}
+.two{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(32px,6vw,80px)}
+@media(max-width:860px){.two{grid-template-columns:1fr}}
+footer{border-top:1px solid var(--line);padding:40px 0;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+/* reveal */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header id="hd"><div class="wrap nav">
+<a href="#top" class="logo" data-brand>Vespera Estates</a>
+<nav class="links" aria-label="Primary"><a href="#residences">Residences</a><a href="#developments">Developments</a><a href="#investment">Investment</a><a href="#journal">Journal</a><a href="#advisory">Advisory</a></nav>
+<div class="nr"><button class="cnt" id="thBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="pop" aria-label="Choose colour theme"><span aria-hidden="true">◐</span><span class="tl"> Theme</span></button><button class="cnt" id="openSL" type="button" aria-label="Open shortlist"><span aria-hidden="true">♡</span><span class="tl"> Shortlist </span><span class="num" id="slN">0</span></button><a class="btn" href="#advisory">Book Private Viewing</a><button class="burger" id="openM" aria-label="Open menu">☰</button></div>
+</div><div class="pop" id="pop" role="group" aria-label="Colour themes"></div></header>
+
+<div class="ov" id="ov"></div>
+<aside class="panel r l" id="menu" aria-label="Menu" aria-hidden="true">
+<button class="x" data-close aria-label="Close menu">×</button>
+<a href="#residences">Residences</a><a href="#developments">Developments</a><a href="#investment">Investment</a><a href="#journal">Journal</a><a href="#advisory">Advisory</a>
+<a class="btn" href="#advisory" style="font-family:var(--sans);font-size:14px;margin-top:12px">Book Private Viewing</a>
+</aside>
+<aside class="panel r" id="sl" aria-label="Saved shortlist" aria-hidden="true">
+<button class="x" data-close aria-label="Close shortlist">×</button>
+<h2 style="font-size:36px">Saved shortlist</h2>
+<div id="slList" style="display:grid;gap:12px"></div>
+<button class="btn" id="slSend" style="margin-top:auto">Send shortlist via WhatsApp</button>
+</aside>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Property details" aria-hidden="true"><div class="dos" id="dos"></div></div>
+
+<main id="top">
+<section class="hero" style="padding-block:140px 56px">
+<img id="heroImg" alt="" src="images/hero.jpg">
+<div class="wrap">
+<h1 id="tag">Architecture you can live inside.</h1>
+<p class="lead" style="font-size:18px">Villas, penthouses and townhouses chosen for their light, craft and long-term value, with advisors who stay with you from first viewing to handover.</p>
+<div class="cta"><a class="btn" href="#residences">Explore residences</a><a class="btn ghost" href="#investment">Plan an investment</a></div>
+<div class="stats num"><div><b>48</b><span>Residences delivered</span></div><div><b>6.4%</b><span>Average gross yield</span></div><div><b>14 yrs</b><span>Advising private buyers</span></div></div>
+</div></section>
+
+<section id="residences"><div class="wrap">
+<h2 class="rv">Residences</h2>
+<p class="lead rv" style="margin-top:12px">Filter by district, type and purpose. Save the ones you love and send them to us in one message.</p>
+<form class="filters rv" id="filters" onsubmit="return false">
+<div class="f"><label for="fL">District</label><select id="fL"></select></div>
+<div class="f"><label for="fT">Property type</label><select id="fT"></select></div>
+<div class="f"><label for="fP">Purpose</label><select id="fP"></select></div>
+<div class="f"><label for="fB">Budget</label><select id="fB"></select></div>
+<button type="button" class="linkbtn" id="reset">Reset filters</button>
+</form>
+<div class="fbar"><span id="count" class="num" aria-live="polite"></span><label>Sort by <select id="sort"><option value="f">Featured</option><option value="a">Price, low to high</option><option value="d">Price, high to low</option></select></label></div>
+<div class="grid" id="grid"></div>
+</div></section>
+
+<section id="developments" class="inv"><div class="wrap two">
+<div><h2 class="rv">Developments</h2><p class="lead rv" style="margin-top:16px">Off-plan collections with staged payment plans, built by architects we have worked with for years. Filter the residences by Off-Plan / Investment to see what is open now.</p><button class="btn ghost rv" style="margin-top:24px" id="goOff">Show off-plan residences</button></div>
+<div class="ph rv" style="aspect-ratio:16/10"><img id="devImg" alt="Terraced development facade at dusk" loading="lazy" src="images/development.jpg"></div>
+</div></section>
+
+<section id="investment"><div class="wrap ig">
+<div><h2 class="rv">Investment & yield</h2><p class="lead rv" style="margin-top:16px">Model an instalment plan and the rental income it could support before you speak to anyone.</p>
+<div class="met rv num"><div><b>6.4%</b><span>Average gross rental yield</span></div><div><b>+9.2%</b><span>Annual capital growth, 5-yr avg</span></div><div><b>92%</b><span>Average occupancy</span></div><div><b>3–5 yrs</b><span>Typical off-plan handover</span></div></div>
+<p class="note" style="margin-top:12px">Illustrative figures. Past performance does not guarantee future returns.</p></div>
+<div class="calc rv">
+<div><label for="cP">Property price <output id="oP" class="num"></output></label><input type="range" id="cP" min="500000" max="12000000" step="50000" value="2500000"></div>
+<div><label for="cD">Down payment <output id="oD" class="num"></output></label><input type="range" id="cD" min="10" max="60" step="5" value="20"></div>
+<div><label for="cT">Plan length</label><select id="cT"><option value="10">10 years</option><option value="15">15 years</option><option value="20" selected>20 years</option><option value="25">25 years</option></select></div>
+<div><label for="cR">Interest rate <output id="oR" class="num"></output></label><input type="range" id="cR" min="2" max="9" step=".25" value="5"></div>
+<div><label for="cY">Expected gross yield <output id="oY" class="num"></output></label><input type="range" id="cY" min="3" max="10" step=".1" value="6.4"></div>
+<div class="res num"><div>Monthly instalment<b id="rM"></b></div><div>Down payment<b id="rD"></b></div><div>Est. monthly rent<b id="rRent"></b></div><div>Rent covers<b id="rC"></b></div></div>
+</div></div></section>
+
+<section id="journal" class="inv"><div class="wrap">
+<h2 class="rv">Client stories</h2>
+<figure aria-live="polite" class="rv"><blockquote class="quote" id="tq"></blockquote><figcaption id="ta" class="loc"></figcaption></figure>
+<div class="tc"><button class="btn ghost" id="tp" aria-label="Previous story">←</button><button class="btn ghost" id="tn" aria-label="Next story">→</button><span class="num loc" id="tpos"></span></div>
+</div></section>
+
+<section id="advisory"><div class="wrap two">
+<div><h2 class="rv">Private advisory</h2><p class="lead rv" style="margin-top:16px">Tell us what you are looking for. An advisor will reply the same day with a short list, a viewing time, or both.</p>
+<p class="loc" style="margin-top:24px">WhatsApp <span id="cw" class="num"></span><br><a id="ce" style="color:var(--gold)"></a></p></div>
+<div class="rv"><form id="form" novalidate class="fg">
+<div><label class="loc" for="n">Full name</label><input id="n" autocomplete="name"><span class="err" data-e="n"></span></div>
+<div><label class="loc" for="c">WhatsApp or phone</label><input id="c" autocomplete="tel" inputmode="tel"><span class="err" data-e="c"></span></div>
+<div class="full"><label class="loc" for="i">I am interested in</label><select id="i"><option>Buying a residence</option><option>Off-plan investment</option><option>Renting</option><option>Selling or valuation</option></select></div>
+<div class="full"><label class="loc" for="m">Message</label><textarea id="m" rows="4"></textarea><span class="err" data-e="m"></span></div>
+<div class="full"><button class="btn" type="submit">Request a callback</button></div></form>
+<div class="ok" id="ok" role="status"><h3 style="font-size:30px">Thank you, <span id="okN"></span>.</h3><p class="lead">We have your request and will reach out today. To go faster, send it to an advisor now.</p><a class="btn" id="okW" target="_blank" rel="noopener">Continue on WhatsApp</a></div></div>
+</div></section>
+</main>
+<footer><div class="wrap"><span>© <span id="yr"></span> <span data-brand>Vespera Estates</span></span><span id="fe"></span></div></footer>
+
+<script>
+/* ===== SUPABASE (public, read-only) =====
+   Paste your Project URL and Publishable key here. The publishable key is safe to expose
+   because RLS only allows SELECT for visitors. Never put a secret / service_role key here. */
+const SUPABASE_URL="PASTE_YOUR_SUPABASE_URL_HERE";
+const SUPABASE_PUBLISHABLE_KEY="PASTE_YOUR_SUPABASE_PUBLISHABLE_KEY_HERE";
+const SUPABASE_TABLE="products";
+const SITE_CONFIG={
+  brand:"Vespera Estates",tagline:"Architecture you can live inside.",
+  whatsapp:"15550123456",email:"hello@vespera-estates.example",
+  market:{currency:"USD",locale:"en-US",budgetTiers:null}, // budgetTiers: optional [low, high] in your currency, e.g. [2000000, 5000000]
+  images:{hero:"images/hero.jpg",development:"images/development.jpg"},
+  properties:[
+   {id:1,title:"Casa Aurelia",loc:"Palm Ridge",type:"Villa",purpose:"Buy",price:6850000,beds:6,baths:7,area:812,status:"Ready",featured:1,img:"images/prop-1.jpg",gal:["images/prop-1-a.jpg","images/prop-1-b.jpg"],hl:["Infinity pool and cabana","Private cinema and wine room","Smart-home system throughout"],nb:"Quiet gated enclave ten minutes from the marina and international schools."},
+   {id:2,title:"The Meridian Penthouse",loc:"Harbour District",type:"Penthouse",purpose:"Buy",price:4200000,beds:4,baths:5,area:468,status:"Ready",featured:2,img:"images/prop-2.jpg",gal:["images/prop-2-a.jpg","images/prop-2-b.jpg"],hl:["Wraparound terrace, 270° views","Private lift lobby","Concierge and spa access"],nb:"Waterfront promenade, galleries and restaurants within walking distance."},
+   {id:3,title:"Olive Court Townhouses",loc:"Old Garden Quarter",type:"Townhouse",purpose:"Off-Plan / Investment",price:1650000,beds:3,baths:4,area:238,status:"Handover Q4 2028",featured:3,img:"images/prop-3.jpg",gal:["images/prop-3-a.jpg","images/prop-3-b.jpg"],hl:["60/40 staged payment plan","Private courtyard garden","Designed by a Pritzker-shortlisted studio"],nb:"Leafy low-rise streets beside the city’s oldest park and weekend market."},
+   {id:4,title:"Sable Residences, Tower II",loc:"Harbour District",type:"Penthouse",purpose:"Off-Plan / Investment",price:2950000,beds:3,baths:3,area:312,status:"Handover Q2 2029",featured:4,img:"images/prop-4.jpg",gal:["images/prop-4-a.jpg","images/prop-4-b.jpg"],hl:["Post-handover payment option","Guaranteed rental programme","Sky pool and residents’ lounge"],nb:"Next to the new metro line, ten minutes to the business district."},
+   {id:5,title:"Cedar Bluff Estate Plot",loc:"Palm Ridge",type:"Plot",purpose:"Buy",price:1900000,beds:0,baths:0,area:1450,status:"Ready to build",featured:5,img:"images/prop-5.jpg",gal:["images/prop-5-a.jpg","images/prop-5-b.jpg"],hl:["Approved for a 900 m² build","Utilities at the boundary","Ridge-line sunset orientation"],nb:"Elevated plot in a gated community with a private golf course."},
+   {id:6,title:"Linden House",loc:"Old Garden Quarter",type:"Townhouse",purpose:"Rental",price:14500,beds:4,baths:3,area:260,status:"Available now · per month",featured:6,img:"images/prop-6.jpg",gal:["images/prop-6-a.jpg","images/prop-6-b.jpg"],hl:["Furnished by a local design house","Walled garden and plunge pool","Flexible 12–24 month lease"],nb:"Walkable to cafés, galleries and two international schools."},
+   {id:7,title:"Marlowe Sky Villa",loc:"Harbour District",type:"Villa",purpose:"Off-Plan / Investment",price:8400000,beds:5,baths:6,area:690,status:"Handover Q1 2029",featured:7,img:"images/prop-7.jpg",gal:["images/prop-7-a.jpg","images/prop-7-b.jpg"],hl:["Private rooftop pool","Direct marina berth option","Staged 5-year plan"],nb:"Marina frontage with a private beach club and yacht services."},
+   {id:8,title:"Atelier Loft",loc:"Old Garden Quarter",type:"Penthouse",purpose:"Rental",price:9800,beds:2,baths:2,area:178,status:"Available now · per month",featured:8,img:"images/prop-8.jpg",gal:["images/prop-8-a.jpg","images/prop-8-b.jpg"],hl:["Double-height studio living room","Fully serviced","Roof terrace"],nb:"Converted heritage building in the arts district."}
+  ],
+  testimonials:[
+   {q:"They found us a home that was never listed, and walked us through every document without a rushed moment.",a:"Amelia & Rory H., Casa Aurelia"},
+   {q:"The payment plan modelling made the decision easy. Our rental income now covers the instalment.",a:"Dr. Karim S., Olive Court"},
+   {q:"Relocating with two children felt calm because the team handled schools, staff and furnishing before we landed.",a:"Sofia L., Linden House"}
+  ]};
+/* Themes: set `enabled: false` to hide a theme from the switcher. A saved theme that is disabled falls back to the first enabled one. */
+const THEMES=[
+  {
+    id: "theme-1", name: "Espresso & Champagne",
+    enabled: true,
+    scheme: "dark",
+    vars: { bg:"#110d0a", bg2:"#19130f", bg3:"#221914", cream:"#ead8be", gold:"#c9a679", text:"#f6f0e6", mute:"#a99b8c", line:"rgba(234,216,190,.14)", bgrgb:"17,13,10", ongold:"#110d0a" }
+  },
+  {
+    id: "theme-2", name: "Warm Ivory & Bronze",
+    enabled: true,
+    scheme: "light",
+    vars: { bg:"#f6f0e6", bg2:"#efe6d8", bg3:"#e4d8c4", cream:"#3a2a1c", gold:"#8a5f2b", text:"#231810", mute:"#6b5e50", line:"rgba(58,42,28,.16)", bgrgb:"246,240,230", ongold:"#fffaf2" }
+  },
+  {
+    id: "theme-3", name: "Midnight Obsidian & Platinum",
+    enabled: true,
+    scheme: "dark",
+    vars: { bg:"#0a0c10", bg2:"#11141a", bg3:"#1a1e26", cream:"#dfe3ea", gold:"#b9c0cc", text:"#f2f4f8", mute:"#8e96a3", line:"rgba(223,227,234,.14)", bgrgb:"10,12,16", ongold:"#0a0c10" }
+  },
+  {
+    id: "theme-4", name: "Alabaster Stone & Terracotta",
+    enabled: true,
+    scheme: "light",
+    vars: { bg:"#f4f1ec", bg2:"#ebe6de", bg3:"#ddd5c8", cream:"#2f2a26", gold:"#a4502f", text:"#1e1a17", mute:"#6b6259", line:"rgba(47,42,38,.16)", bgrgb:"244,241,236", ongold:"#fff8f3" }
+  },
+  {
+    id: "theme-5", name: "Deep Forest & Brass",
+    enabled: true,
+    scheme: "dark",
+    vars: { bg:"#0d1410", bg2:"#131d17", bg3:"#1b2820", cream:"#e3dcc4", gold:"#b8963e", text:"#f0ede1", mute:"#94a095", line:"rgba(227,220,196,.14)", bgrgb:"13,20,16", ongold:"#0d1410" }
+  },
+  {
+    id: "theme-6", name: "Travertine Sand & Charcoal",
+    enabled: true,
+    scheme: "light",
+    vars: { bg:"#ece3d3", bg2:"#e2d7c4", bg3:"#d4c7ae", cream:"#2b2a28", gold:"#3b3a37", text:"#1d1c1a", mute:"#625a4d", line:"rgba(43,42,40,.18)", bgrgb:"236,227,211", ongold:"#ece3d3" }
+  },
+  {
+    id: "theme-7", name: "Royal Navy & Warm Gold",
+    enabled: true,
+    scheme: "dark",
+    vars: { bg:"#0b1426", bg2:"#101c33", bg3:"#172644", cream:"#e9dfc8", gold:"#d4af6a", text:"#f5f1e6", mute:"#97a3ba", line:"rgba(233,223,200,.15)", bgrgb:"11,20,38", ongold:"#0b1426" }
+  },
+  {
+    id: "theme-8", name: "Smoked Slate & Copper",
+    enabled: true,
+    scheme: "dark",
+    vars: { bg:"#15191c", bg2:"#1c2227", bg3:"#252d33", cream:"#e6d6c8", gold:"#c47a4e", text:"#f1ede8", mute:"#98a0a6", line:"rgba(230,214,200,.14)", bgrgb:"21,25,28", ongold:"#15191c" }
+  },
+  {
+    id: "theme-9", name: "Pearl Linen & Olive",
+    enabled: true,
+    scheme: "light",
+    vars: { bg:"#f3f2ec", bg2:"#eae9df", bg3:"#dddbcc", cream:"#2d3024", gold:"#6b7340", text:"#1f2218", mute:"#63675a", line:"rgba(45,48,36,.16)", bgrgb:"243,242,236", ongold:"#fbfbf5" }
+  },
+  {
+    id: "theme-10", name: "Bordeaux Velvet & Cream",
+    enabled: true,
+    scheme: "dark",
+    vars: { bg:"#1c0c10", bg2:"#27121a", bg3:"#341b24", cream:"#efe0cc", gold:"#e2c9a0", text:"#f8efe2", mute:"#b79d9a", line:"rgba(239,224,204,.15)", bgrgb:"28,12,16", ongold:"#1c0c10" }
+  }
+];
+const C=SITE_CONFIG,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const money=n=>new Intl.NumberFormat(C.market.locale,{style:"currency",currency:C.market.currency,maximumFractionDigits:0}).format(n);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+/* ---- data model: sample items and Supabase rows are both normalised into the same shape ---- */
+const str=v=>v==null?"":String(v).trim();
+const numOrNull=v=>{if(v==null||v==="")return null;const n=typeof v==="number"?v:parseFloat(String(v).replace(/,/g,""));return Number.isFinite(n)?n:null};
+/* Accepts "28000", "Rs. 28,000", "$1.2M", "2.5 Cr", "Call for price", "" ... never returns NaN.
+   num = number used for sorting/filtering (or null); label = text shown as typed ("" = format num with money()). */
+function parsePrice(raw){
+  const t=str(raw);if(!t)return{num:null,label:""};
+  const pure=/^[\d\s.,]+$/.test(t);
+  const m=t.match(/(\d[\d,]*(?:\.\d+)?|\.\d+)\s*(thousand|million|billion|crores?|lakhs?|lacs?|bn|mn|mm|cr|k|m|b)?(?![a-z0-9])/i);
+  let num=null;
+  if(m){
+    let d=m[1].replace(/,/g,"");if((d.match(/\./g)||[]).length>1)d=d.replace(/\./g,"");
+    const mult={k:1e3,thousand:1e3,m:1e6,mm:1e6,mn:1e6,million:1e6,b:1e9,bn:1e9,billion:1e9,lakh:1e5,lakhs:1e5,lac:1e5,lacs:1e5,cr:1e7,crore:1e7,crores:1e7}[(m[2]||"").toLowerCase()]||1;
+    const n=parseFloat(d)*mult;num=Number.isFinite(n)&&n>0?n:null;
+  }
+  return{num,label:pure?"":t};
+}
+/* Image paths: local "images/x.jpg" or "https://..." only. Blocks javascript:, data:, http:, //host and ".." */
+function safeImg(u){
+  u=str(u);if(!u||/[\\\x00-\x1f]/.test(u))return"";
+  if(/^https:\/\/\S+/i.test(u.replace(/ /g,"%20")))return u.replace(/ /g,"%20");
+  if(/^[a-z][a-z0-9+.-]*:/i.test(u)||u.startsWith("//"))return"";
+  if(u.split("/").includes(".."))return"";
+  return u.replace(/ /g,"%20");
+}
+function fromRow(r,i,pre){
+  const pp=parsePrice(r.price),arr=v=>Array.isArray(v)?v.map(str).filter(Boolean):[];
+  /* image_url may hold several comma-separated paths: first = main image, the rest = gallery */
+  const pics=[...new Set([...str(r.img||r.image_url).split(","),...arr(r.gal)].map(safeImg).filter(Boolean))];
+  return{
+    id:pre+str(r.id!=null?r.id:i+1),
+    title:str(r.title)||"Untitled",
+    label:pp.label,price:pp.num,
+    /* optional extra columns: picked up automatically if you add them to the table later */
+    loc:str(r.loc),type:str(r.type),purpose:str(r.purpose),status:str(r.status),
+    beds:numOrNull(r.beds),baths:numOrNull(r.baths),area:numOrNull(r.area),
+    featured:numOrNull(r.featured)??i+1,
+    img:pics[0]||"",gal:pics.slice(1),
+    hl:arr(r.hl),nb:str(r.nb),desc:str(r.description)
+  };
+}
+const SAMPLES=C.properties.map((r,i)=>fromRow(r,i,""));
+let P=SAMPLES;
+const price=p=>p.label||(p.price==null?"Price on request":p.purpose==="Rental"?money(p.price)+" /mo":money(p.price));
+const ln=(...a)=>a.filter(Boolean).join(", ");
+const clip=(s,n)=>s.length>n?s.slice(0,n-1).trimEnd()+"…":s;
+const WA=t=>`https://wa.me/${C.whatsapp}?text=${encodeURIComponent(t)}`;
+const fbImg=e=>{const i=e.target;if(i.tagName==="IMG"){i.style.visibility="hidden"}};
+document.addEventListener("error",fbImg,true);
+/* brand */
+$$("[data-brand]").forEach(e=>e.textContent=C.brand);document.title=C.brand+" | Luxury Residences & Developments";
+$("#tag").textContent=C.tagline;$("#cw").textContent="+"+C.whatsapp;$("#ce").textContent=C.email;$("#ce").href="mailto:"+C.email;$("#fe").textContent=C.email;$("#yr").textContent=new Date().getFullYear();
+/* external links */
+function openExternal(url){
+  let w=null;
+  try{w=window.open(url,"_blank")}catch(e){}
+  if(w){try{w.opener=null}catch(e){}return}
+  try{const a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener noreferrer";document.body.appendChild(a);a.click();a.remove()}catch(e){location.assign(url)}
+}
+/* panels */
+let lastFocus=null;
+function open(el){lastFocus=document.activeElement;el.classList.add("on");el.setAttribute("aria-hidden","false");$("#ov").classList.add("on");document.body.style.overflow="hidden";const f=el.querySelector("button,a");f&&setTimeout(()=>f.focus(),50)}
+function closeAll(){$$(".panel.on,.modal.on").forEach(e=>{e.classList.remove("on");e.setAttribute("aria-hidden","true")});$("#ov").classList.remove("on");document.body.style.overflow="";lastFocus&&lastFocus.focus&&lastFocus.focus()}
+$("#openM").onclick=()=>open($("#menu"));$("#openSL").onclick=()=>{renderSL();open($("#sl"))};
+$("#ov").onclick=closeAll;$$("[data-close]").forEach(b=>b.onclick=closeAll);
+$("#modal").onclick=e=>{if(e.target.id==="modal")closeAll()};
+$$("#menu a").forEach(a=>a.addEventListener("click",closeAll));
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeAll()});
+addEventListener("scroll",()=>$("#hd").classList.toggle("s",scrollY>20),{passive:true});
+/* filters */
+const TIER_BOUNDS={USD:[2e6,5e6],EUR:[2e6,5e6],GBP:[1.6e6,4e6],AED:[7e6,18e6],SAR:[7.5e6,19e6],CAD:[2.7e6,6.8e6],AUD:[3e6,7.5e6],PKR:[5e8,1.5e9],INR:[17e7,42e7]};
+const cSym=(()=>{try{const v=new Intl.NumberFormat(C.market.locale,{style:"currency",currency:C.market.currency,currencyDisplay:"narrowSymbol"}).formatToParts(0).find(x=>x.type==="currency").value;return /[A-Za-z]$/.test(v)?v+" ":v}catch(e){return C.market.currency+" "}})();
+const fnum=n=>String(+n.toFixed(2));
+function tierAmt(n){
+  const south=C.market.currency==="PKR"||C.market.currency==="INR";
+  if(south&&n>=1e7)return cSym+fnum(n/1e7)+" Cr";
+  if(south&&n>=1e5)return cSym+fnum(n/1e5)+" Lakh";
+  if(n>=1e6)return cSym+fnum(n/1e6)+"M";
+  if(n>=1e3)return cSym+fnum(n/1e3)+"K";
+  return cSym+n;
+}
+const [tLo,tHi]=C.market.budgetTiers||TIER_BOUNDS[C.market.currency]||[2e6,5e6];
+const tiers=[["Any budget",0,1e12],["Under "+tierAmt(tLo),0,tLo],[tierAmt(tLo)+" – "+tierAmt(tHi),tLo,tHi],["Above "+tierAmt(tHi),tHi,1e12]];
+const fill=(sel,label,arr)=>{$(sel).innerHTML=`<option value="">${label}</option>`+arr.map(v=>`<option>${esc(v)}</option>`).join("")};
+function buildFilters(){
+  const vals=(k,base)=>[...new Set([...base,...P.map(p=>p[k])])].filter(Boolean);
+  fill("#fL","All districts",vals("loc",[]));fill("#fT","All types",vals("type",["Villa","Penthouse","Townhouse","Plot"]));fill("#fP","All purposes",vals("purpose",["Buy","Off-Plan / Investment","Rental"]));
+  /* a filter is disabled when none of the current items has that field (e.g. plain title/price products) */
+  $("#fL").disabled=!P.some(p=>p.loc);$("#fT").disabled=!P.some(p=>p.type);$("#fP").disabled=!P.some(p=>p.purpose);
+  $("#fB").disabled=!P.some(p=>p.price!=null&&p.purpose!=="Rental");
+}
+$("#fB").innerHTML=tiers.map((t,i)=>`<option value="${i}">${t[0]}</option>`).join("");
+buildFilters();
+let saved=new Set();try{saved=new Set(JSON.parse(localStorage.getItem("ves-saved")||"[]").map(String))}catch(e){}
+const persist=()=>{try{localStorage.setItem("ves-saved",JSON.stringify([...saved]))}catch(e){}};
+const pv=(x,y,d)=>x==null?(y==null?0:1):y==null?-1:d*(x-y); /* items without a numeric price always sort last */
+function cardHTML(p){
+  const sub=[p.loc,p.type].filter(Boolean).join(" · ")||clip(p.desc,90);
+  const sp=(p.beds?`<span>${p.beds} beds</span>`:"")+(p.beds&&p.baths!=null?`<span>${p.baths} baths</span>`:"")+(p.area?`<span>${p.area.toLocaleString()} m²</span>`:"");
+  const alt=ln(p.title,p.loc);
+  return `<article class="card"><button type="button" class="card-open" data-o="${esc(p.id)}" aria-label="View ${esc(p.title)}"><span class="ph">${p.img?`<img src="${esc(p.img)}" alt="${esc(alt)}">`:""}${p.status?`<span class="tag">${esc(p.status.split(" · ")[0])}</span>`:""}</span><span class="cb"><span class="price num">${esc(price(p))}</span><span class="ttl">${esc(p.title)}</span><span class="loc">${esc(sub)}</span>${sp?`<span class="specs num">${sp}</span>`:""}</span></button><button type="button" class="save" data-s="${esc(p.id)}" aria-pressed="${saved.has(p.id)}" aria-label="Save ${esc(p.title)}">${saved.has(p.id)?"♥":"♡"}</button></article>`;
+}
+function render(){
+  const l=$("#fL").value,t=$("#fT").value,pu=$("#fP").value,b=tiers[$("#fB").value]||tiers[0];
+  let r=P.filter(p=>(!l||p.loc===l)&&(!t||p.type===t)&&(!pu||p.purpose===pu)&&($("#fB").value==="0"||(p.purpose!=="Rental"&&p.price!=null&&p.price>=b[1]&&p.price<b[2])));
+  const s=$("#sort").value;r.sort((a,b)=>s==="a"?pv(a.price,b.price,1):s==="d"?pv(a.price,b.price,-1):a.featured-b.featured);
+  $("#count").textContent=r.length+(r.length===1?" residence":" residences");
+  $("#grid").innerHTML=r.length?r.map(cardHTML).join(""):`<div class="empty"><p class="serif" style="font-size:28px;color:var(--cream)">No residences match these filters.</p><button class="linkbtn" onclick="resetF()">Reset filters</button></div>`;
+  $("#slN").textContent=P.filter(p=>saved.has(p.id)).length;
+}
+function resetF(){["#fL","#fT","#fP"].forEach(s=>$(s).value="");$("#fB").value=0;$("#sort").value="f";render()}
+["#fL","#fT","#fP","#fB","#sort"].forEach(s=>$(s).onchange=render);$("#reset").onclick=resetF;
+$("#goOff").onclick=()=>{resetF();$("#fP").value="Off-Plan / Investment";render();$("#residences").scrollIntoView()};
+$("#grid").addEventListener("click",e=>{
+  const s=e.target.closest("[data-s]");if(s){toggle(s.dataset.s);return}
+  const o=e.target.closest("[data-o]");if(o)dossier(o.dataset.o)});
+function toggle(id){saved.has(id)?saved.delete(id):saved.add(id);persist();render();if($("#sl").classList.contains("on"))renderSL();const b=$("#dsave");if(b&&b.dataset.id===id)b.textContent=saved.has(id)?"Saved ♥":"Save ♡"}
+/* dossier */
+function dossier(id){
+  const p=P.find(x=>x.id===id);if(!p)return;
+  const imgs=[p.img,...p.gal].filter(Boolean);
+  const msg=`Hello ${C.brand}, I would like to arrange a viewing of ${p.title} (${ln(p.loc,price(p))}).`;
+  const cells=[];
+  if(p.type)cells.push(["Type",esc(p.type)]);
+  if(p.status)cells.push(["Status",esc(p.status)]);
+  if(p.beds!=null)cells.push(["Bedrooms",p.beds||"n/a"]);
+  if(p.area)cells.push(["Area",p.area.toLocaleString()+" m²"]);
+  const ll=[p.loc,p.purpose].filter(Boolean).join(" · ");
+  $("#dos").innerHTML=`<div class="gal">${imgs.length?`<img class="main" id="gm" src="${esc(imgs[0])}" alt="${esc(p.title)}">`:`<div class="main" id="gm"></div>`}${imgs.length>1?`<div class="thumbs">${imgs.map((m,i)=>`<button data-g="${esc(m)}" aria-label="Photo ${i+1}" aria-current="${i===0}"><img src="${esc(m)}" alt=""></button>`).join("")}</div>`:""}</div>
+  <div class="dbody"><button class="x" data-close aria-label="Close details">×</button><div class="price num">${esc(price(p))}</div><h2>${esc(p.title)}</h2>${ll?`<div class="loc">${esc(ll)}</div>`:""}
+  ${cells.length?`<div class="dl num">${cells.map(c=>`<div>${c[0]}<b>${c[1]}</b></div>`).join("")}</div>`:""}
+  ${p.desc?`<h4>Details</h4><p class="loc txt">${esc(p.desc)}</p>`:""}${p.hl.length?`<h4>Highlights</h4><ul>${p.hl.map(h=>`<li>${esc(h)}</li>`).join("")}</ul>`:""}${p.nb?`<h4>Neighbourhood</h4><p class="loc">${esc(p.nb)}</p>`:""}
+  <div class="cta" style="margin:8px 0 0"><a class="btn" target="_blank" rel="noopener" href="${WA(msg)}">Request viewing on WhatsApp</a><button class="btn ghost" id="dsave" data-id="${esc(p.id)}">${saved.has(p.id)?"Saved ♥":"Save ♡"}</button></div>
+  <a class="loc" style="text-decoration:underline" href="mailto:${C.email}?subject=${encodeURIComponent("Viewing: "+p.title)}&body=${encodeURIComponent(msg)}">Or send an email enquiry</a></div>`;
+  $("#dos").querySelector("[data-close]").onclick=closeAll;$("#dsave").onclick=()=>toggle(p.id);
+  $$(".thumbs button").forEach(b=>b.onclick=()=>{$("#gm").src=b.dataset.g;$$(".thumbs button").forEach(x=>x.setAttribute("aria-current",x===b))});
+  open($("#modal"));
+  imgs.slice(1).forEach(u=>{new Image().src=u});
+}
+/* shortlist */
+function renderSL(){
+  const l=P.filter(p=>saved.has(p.id));
+  $("#slList").innerHTML=l.length?l.map(p=>`<div style="display:flex;gap:12px;align-items:center;border:1px solid var(--line);padding:10px">${p.img?`<img src="${esc(p.img)}" alt="" style="width:72px;height:56px;object-fit:cover;background:var(--bg3)">`:`<span style="flex:none;width:72px;height:56px;background:var(--bg3)"></span>`}<div style="flex:1;min-width:0"><div class="serif num" style="font-size:20px">${esc(p.title)}</div><div class="loc num">${esc(price(p))}</div></div><button class="x" style="width:36px;height:36px" data-r="${esc(p.id)}" aria-label="Remove ${esc(p.title)}">×</button></div>`).join(""):`<p class="loc">Nothing saved yet. Tap the heart on any residence to keep it here.</p>`;
+  $("#slSend").style.display=l.length?"":"none";
+}
+$("#slList").addEventListener("click",e=>{const r=e.target.closest("[data-r]");if(r)toggle(r.dataset.r)});
+$("#slSend").onclick=()=>{const l=P.filter(p=>saved.has(p.id));if(l.length)openExternal(WA(`Hello ${C.brand}, I have shortlisted ${l.length} residences:\n`+l.map(p=>`• ${ln(p.title,p.loc,price(p))}`).join("\n")+"\nPlease share availability and viewing times."))};
+/* calculator */
+function calc(){
+  const P0=+$("#cP").value,d=+$("#cD").value,y=+$("#cT").value,r=+$("#cR").value,gy=+$("#cY").value;
+  const loan=P0*(1-d/100),n=y*12,i=r/1200,m=i?loan*i/(1-Math.pow(1+i,-n)):loan/n,rent=P0*gy/100/12;
+  $("#oP").textContent=money(P0);$("#oD").textContent=d+"%";$("#oR").textContent=r.toFixed(2)+"%";$("#oY").textContent=gy.toFixed(1)+"%";
+  $("#rM").textContent=money(m);$("#rD").textContent=money(P0*d/100);$("#rRent").textContent=money(rent);$("#rC").textContent=Math.round(rent/m*100)+"%";
+}
+["#cP","#cD","#cT","#cR","#cY"].forEach(s=>$(s).oninput=calc);
+/* testimonials */
+let ti=0;const T=C.testimonials;
+function tShow(){$("#tq").textContent="“"+T[ti].q+"”";$("#ta").textContent=T[ti].a;$("#tpos").textContent=(ti+1)+" / "+T.length}
+$("#tn").onclick=()=>{ti=(ti+1)%T.length;tShow()};$("#tp").onclick=()=>{ti=(ti-1+T.length)%T.length;tShow()};
+$("#journal").addEventListener("keydown",e=>{if(e.key==="ArrowRight")$("#tn").click();if(e.key==="ArrowLeft")$("#tp").click()});
+/* form */
+$("#form").addEventListener("submit",e=>{
+  e.preventDefault();const v={n:$("#n").value.trim(),c:$("#c").value.trim(),m:$("#m").value.trim()},er={};
+  if(v.n.length<2)er.n="Enter your full name.";
+  if(!/^\+?[\d\s()-]{7,16}$/.test(v.c))er.c="Enter a phone or WhatsApp number with 7–15 digits.";
+  if(v.m.length<10)er.m="Tell us a little more, at least 10 characters.";
+  $$("[data-e]").forEach(s=>s.textContent=er[s.dataset.e]||"");
+  const bad=Object.keys(er)[0];if(bad){$("#"+bad).focus();return}
+  $("#okN").textContent=v.n.split(" ")[0];
+  $("#okW").href=WA(`Hello ${C.brand}, I am ${v.n} (${v.c}). Interested in: ${$("#i").value}.\n${v.m}`);
+  $("#form").style.display="none";$("#ok").classList.add("on");
+});
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{threshold:.12});
+$$(".rv").forEach(e=>io.observe(e));
+/* themes */
+const THEME_KEY="ves-theme",enabledThemes=()=>THEMES.filter(t=>t.enabled);
+function applyTheme(id,save){
+  const t=enabledThemes().find(x=>x.id===id)||enabledThemes()[0]||THEMES[0],r=document.documentElement;
+  Object.entries(t.vars).forEach(([k,v])=>r.style.setProperty("--"+k,v));
+  r.style.colorScheme=t.scheme;r.style.setProperty("--err",t.scheme==="dark"?"#e8917a":"#a8341f");
+  if(save){try{localStorage.setItem(THEME_KEY,t.id)}catch(e){}}
+  renderThemes(t.id);
+}
+function renderThemes(cur){
+  const l=enabledThemes();$("#thBtn").hidden=l.length<2;
+  $("#pop").innerHTML=l.map(t=>`<button type="button" data-t="${t.id}" aria-pressed="${t.id===cur}"><span class="sw" aria-hidden="true" style="background:linear-gradient(135deg,${t.vars.bg} 0%,${t.vars.bg3} 55%,${t.vars.gold} 100%)"></span>${esc(t.name)}</button>`).join("");
+}
+function closePop(){$("#pop").classList.remove("on");$("#thBtn").setAttribute("aria-expanded","false")}
+$("#thBtn").onclick=()=>{const on=$("#pop").classList.toggle("on");$("#thBtn").setAttribute("aria-expanded",on)};
+$("#pop").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(b){applyTheme(b.dataset.t,true);closePop();$("#thBtn").focus()}});
+document.addEventListener("click",e=>{if(!e.target.closest("#pop,#thBtn"))closePop()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#pop").classList.contains("on")){closePop();$("#thBtn").focus()}});
+let savedTheme=null;try{savedTheme=localStorage.getItem(THEME_KEY)}catch(e){}
+applyTheme(savedTheme);
+$("#heroImg").src=C.images.hero;$("#devImg").src=C.images.development;
+/* ---- Supabase loader: read-only, falls back to the sample items ---- */
+const SB_READY=/^https:\/\/\S+$/i.test(SUPABASE_URL)&&!/PASTE_YOUR/.test(SUPABASE_URL+SUPABASE_PUBLISHABLE_KEY);
+async function fetchProducts(){
+  const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),8000);
+  try{
+    const res=await fetch(`${SUPABASE_URL.replace(/\/+$/,"")}/rest/v1/${encodeURIComponent(SUPABASE_TABLE)}?select=*&order=created_at.desc`,{headers:{apikey:SUPABASE_PUBLISHABLE_KEY,Accept:"application/json"},cache:"no-store",signal:ctl.signal});
+    if(!res.ok)throw new Error("HTTP "+res.status);
+    const rows=await res.json();
+    return Array.isArray(rows)?rows.filter(r=>r&&typeof r==="object"):[];
+  }finally{clearTimeout(to)}
+}
+async function loadProducts(){
+  if(!SB_READY){console.info("[products] Supabase credentials not set, showing sample items.");render();return}
+  $("#count").textContent="";
+  $("#grid").innerHTML=`<div class="empty"><p class="loc" role="status">Loading residences…</p></div>`;
+  try{
+    const rows=await fetchProducts();
+    if(rows.length)P=rows.map((r,i)=>fromRow(r,i,"db-"));
+    else console.info("[products] table is empty, showing sample items.");
+  }catch(err){console.warn("[products] could not load from Supabase, showing sample items.",err)}
+  buildFilters();render();
+}
+calc();tShow();loadProducts();
+</script>
+</body>
+</html>
